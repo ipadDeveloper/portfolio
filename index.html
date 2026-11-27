@@ -1,0 +1,2049 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+      content="임동호의 반도체 물리 설계 및 검증 엔지니어링 포트폴리오">
+
+<meta name="theme-color" content="#ffffff">
+
+<title>Dong Ho Lim | Engineering Portfolio</title>
+
+<style>
+
+/* =========================================
+   01. GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --secondary: #6e6e73;
+    --accent: #0071e3;
+    --border: #d2d2d7;
+    --nav: rgba(255, 255, 255, 0.85);
+    --shadow: 0 8px 32px rgba(0,0,0,0.05);
+    --radius: 26px;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101010;
+    --surface: #1c1c1e;
+    --card: #242426;
+    --text: #f5f5f7;
+    --secondary: #a1a1a6;
+    --accent: #2997ff;
+    --border: #38383a;
+    --nav: rgba(16,16,16,0.85);
+    --shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Apple SD Gothic Neo",
+        "Pretendard",
+        "Malgun Gothic",
+        sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.container {
+    max-width: 1120px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: var(--nav);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    max-width: 1120px;
+    width: 90%;
+    height: 66px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--secondary);
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: transform 0.2s;
+}
+
+.control-button:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   03. HERO / PROFILE
+========================================= */
+
+.hero {
+    margin-top: 42px;
+    padding: 65px;
+
+    border-radius: 34px;
+    background: var(--surface);
+
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    align-items: center;
+    gap: 50px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--secondary);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 7vw, 82px);
+    line-height: 1.12;
+    font-weight: 750;
+    letter-spacing: -0.055em;
+}
+
+.english-name {
+    font-size: clamp(23px, 4vw, 36px);
+    color: var(--secondary);
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin-top: 8px;
+}
+
+.job-title {
+    color: var(--accent);
+    font-size: clamp(16px, 2vw, 21px);
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.education {
+    color: var(--secondary);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.profile-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-width: 250px;
+
+    border-radius: 22px;
+    overflow: hidden;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.photo-placeholder {
+    text-align: center;
+    color: var(--secondary);
+    padding: 15px;
+    font-size: 13px;
+}
+
+.photo-placeholder span {
+    display: block;
+    font-size: 50px;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.contact-info {
+    margin-top: 26px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.contact-info a {
+    color: var(--secondary);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-info a:hover {
+    color: var(--accent);
+}
+
+.contact-label {
+    display: inline-block;
+    min-width: 62px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero-buttons,
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   04. BUTTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.87;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-neutral {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* =========================================
+   05. GENERAL SECTIONS
+========================================= */
+
+section {
+    margin-top: 95px;
+}
+
+.section-index {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(30px, 5vw, 49px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    margin-bottom: 22px;
+}
+
+.section-description {
+    max-width: 800px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--secondary);
+}
+
+/* =========================================
+   06. TECHNICAL SKILLS
+========================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.skill-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 30px;
+
+    transition: transform 0.25s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+}
+
+.skill-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 24px;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    color: var(--secondary);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--secondary);
+}
+
+/* =========================================
+   07. PROJECT CARDS
+========================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.project-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.project-cover {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: #ffffff;
+}
+
+.project-cover img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.cover-digital {
+    background: linear-gradient(
+        140deg, #081c35, #224c80
+    );
+}
+
+.cover-analog {
+    background: linear-gradient(
+        140deg, #12352d, #38736a
+    );
+}
+
+.cover-embedded {
+    background: linear-gradient(
+        140deg, #28233c, #655487
+    );
+}
+
+.cover-process {
+    background: linear-gradient(
+        140deg, #24272d, #59616e
+    );
+}
+
+.cover-number {
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+.cover-title {
+    font-size: 39px;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.project-content {
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-category {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.project-content h3 {
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+}
+
+.project-content p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.project-buttons {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.project-buttons .btn {
+    font-size: 12px;
+    padding: 10px 16px;
+}
+
+/* =========================================
+   08. EDUCATION
+========================================= */
+
+.education-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 35px;
+    margin-top: 25px;
+}
+
+.education-card h3 {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+}
+
+.education-card p {
+    color: var(--secondary);
+    font-size: 15px;
+    margin-top: 7px;
+}
+
+.education-status {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   09. CONTACT
+========================================= */
+
+.contact-section {
+    padding: 55px 35px;
+    background: var(--surface);
+    border-radius: 32px;
+    text-align: center;
+}
+
+.contact-section .section-description {
+    margin: 0 auto 25px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =========================================
+   10. PDF VIEWER
+========================================= */
+
+.pdf-dialog {
+    width: min(1100px, 94vw);
+    height: 90vh;
+    height: 90dvh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--bg);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.pdf-dialog::backdrop {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+}
+
+.viewer-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.viewer-header {
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.viewer-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.viewer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.viewer-actions a {
+    font-size: 12px;
+}
+
+.close-viewer {
+    width: 35px;
+    height: 35px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--text);
+    font-size: 21px;
+}
+
+.pdf-frame {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: 0;
+    background: var(--surface);
+}
+
+.viewer-footer {
+    padding: 8px 20px;
+    color: var(--secondary);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   11. NOTIFICATION
+========================================= */
+
+.toast {
+    position: fixed;
+    z-index: 300;
+    bottom: 30px;
+    left: 50%;
+
+    transform: translate(-50%, 30px);
+
+    background: var(--text);
+    color: var(--bg);
+
+    padding: 13px 24px;
+    border-radius: 20px;
+
+    max-width: 90vw;
+    width: max-content;
+    text-align: center;
+    font-size: 13px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    margin-top: 45px;
+
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+footer a {
+    color: var(--secondary);
+}
+
+/* =========================================
+   13. SCROLL ANIMATION
+========================================= */
+
+.reveal.pending {
+    opacity: 0;
+    transform: translateY(22px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 800px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 35px;
+        gap: 25px;
+        grid-template-columns: 1fr 150px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        margin-top: 65px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .container,
+    .nav-inner {
+        width: 92%;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 27px;
+        margin-top: 20px;
+        border-radius: 25px;
+    }
+
+    .profile-frame {
+        max-width: 125px;
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .english-name {
+        font-size: 25px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card,
+    .project-content {
+        padding: 23px;
+    }
+
+    .project-cover {
+        height: 175px;
+    }
+
+    .section-description {
+        font-size: 15px;
+    }
+
+    .viewer-header {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .contact-section {
+        padding: 40px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================
+     NAVIGATION
+======================================= -->
+
+<nav>
+    <div class="nav-inner">
+
+        <a class="logo" href="#home">
+            DH.LIM
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#about"
+               data-ko="소개"
+               data-en="About">소개</a>
+
+            <a href="#skills"
+               data-ko="보유 기술"
+               data-en="Skills">보유 기술</a>
+
+            <a href="#projects"
+               data-ko="프로젝트"
+               data-en="Projects">프로젝트</a>
+
+            <a href="#education"
+               data-ko="학력"
+               data-en="Education">학력</a>
+
+            <a href="#contact"
+               data-ko="연락처"
+               data-en="Contact">연락처</a>
+
+        </div>
+
+        <div class="nav-controls">
+
+            <button id="languageButton"
+                    class="control-button"
+                    type="button"
+                    aria-label="Change language">
+                EN
+            </button>
+
+            <button id="themeButton"
+                    class="control-button"
+                    type="button"
+                    aria-label="Toggle color theme">
+                ☾
+            </button>
+
+        </div>
+
+    </div>
+</nav>
+
+<main class="container">
+
+<!-- ======================================
+     PROFILE
+======================================= -->
+
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            Semiconductor Engineering Portfolio
+        </p>
+
+        <h1 data-ko="임동호"
+            data-en="Dong Ho Lim">
+            임동호
+        </h1>
+
+        <p class="english-name"
+           data-ko="Dong Ho Lim"
+           data-en="임동호">
+            Dong Ho Lim
+        </p>
+
+        <p class="job-title">
+            Physical Design & Verification
+        </p>
+
+        <p class="education"
+           data-ko="청주대학교 전자공학부"
+           data-en="Department of Electronic Engineering, Cheongju University">
+            청주대학교 전자공학부
+        </p>
+
+        <div class="contact-info">
+
+            <a href="tel:+821098063489">
+                <span class="contact-label">
+                    PHONE
+                </span>
+                010-9806-3489
+            </a>
+
+            <a href="mailto:ytgoldapple@gmail.com">
+                <span class="contact-label">
+                    EMAIL
+                </span>
+                ytgoldapple@gmail.com
+            </a>
+
+            <a href="https://github.com/ipadDeveloper"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <span class="contact-label">
+                    GITHUB
+                </span>
+                ipadDeveloper
+
+            </a>
+
+        </div>
+
+        <div class="hero-buttons">
+
+            <a href="#projects"
+               class="btn btn-primary"
+               data-ko="프로젝트 살펴보기"
+               data-en="Explore Projects">
+                프로젝트 살펴보기
+            </a>
+
+            <a href="https://github.com/ipadDeveloper"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-secondary">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="profile-frame">
+
+        <div id="photoPlaceholder"
+             class="photo-placeholder">
+
+            <span>DH</span>
+
+            <p data-ko="프로필 사진"
+               data-en="Profile Photo">
+                프로필 사진
+            </p>
+
+        </div>
+
+        <img src="profile.jpg"
+             id="profilePhoto"
+             alt="Profile photo of Dong Ho Lim"
+             hidden>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     ABOUT
+======================================= -->
+
+<section id="about" class="reveal">
+
+    <p class="section-index">
+        01 — ABOUT ME
+    </p>
+
+    <h2 class="section-title"
+        data-ko="설계에서 구현까지."
+        data-en="From Design to Implementation.">
+        설계에서 구현까지.
+    </h2>
+
+    <p class="section-description"
+
+       data-ko="청주대학교 전자공학부에서 전자공학을 전공하며 반도체 디지털 설계 및 물리 설계 분야의 역량을 쌓고 있습니다. Verilog HDL 기반 RTL 설계, EDA Tool을 활용한 논리 합성, 타이밍 분석 및 아날로그 회로 레이아웃 설계를 경험했습니다. 이러한 경험을 바탕으로 Physical Design 및 Physical Verification 분야의 엔지니어를 목표로 하고 있습니다."
+
+       data-en="I am studying electronic engineering at Cheongju University, developing skills in digital semiconductor design and physical design. My experience includes Verilog HDL-based RTL design, logic synthesis using EDA tools, timing analysis, and analog circuit layout design. I aspire to become an engineer specializing in physical design and physical verification.">
+
+        청주대학교 전자공학부에서 전자공학을 전공하며
+        반도체 디지털 설계 및 물리 설계 분야의 역량을
+        쌓고 있습니다. Verilog HDL 기반 RTL 설계,
+        EDA Tool을 활용한 논리 합성, 타이밍 분석 및
+        아날로그 회로 레이아웃 설계를 경험했습니다.
+        이러한 경험을 바탕으로 Physical Design 및
+        Physical Verification 분야의 엔지니어를
+        목표로 하고 있습니다.
+
+    </p>
+
+</section>
+
+<!-- ======================================
+     TECHNICAL SKILLS
+======================================= -->
+
+<section id="skills" class="reveal">
+
+    <p class="section-index">
+        02 — TECHNICAL SKILLS
+    </p>
+
+    <h2 class="section-title"
+        data-ko="보유 기술 및 설계 도구."
+        data-en="Technical Skills & Tools.">
+        보유 기술 및 설계 도구.
+    </h2>
+
+    <div class="skills-grid">
+
+        <article class="skill-card">
+
+            <p class="skill-number">01</p>
+
+            <h3>Digital Design</h3>
+
+            <p data-ko="디지털 회로 설계 및 RTL 구현"
+               data-en="Digital circuit design and RTL implementation">
+                디지털 회로 설계 및 RTL 구현
+            </p>
+
+            <div class="tags">
+                <span class="tag">Verilog HDL</span>
+                <span class="tag">RTL</span>
+                <span class="tag">FSM</span>
+            </div>
+
+        </article>
+
+        <article class="skill-card">
+
+            <p class="skill-number">02</p>
+
+            <h3>Logic Synthesis</h3>
+
+            <p data-ko="논리 합성 및 설계 제약 조건 분석"
+               data-en="Logic synthesis and design constraint analysis">
+                논리 합성 및 설계 제약 조건 분석
+            </p>
+
+            <div class="tags">
+                <span class="tag">Design Compiler</span>
+                <span class="tag">SDC</span>
+                <span class="tag">Tcl</span>
+                <span class="tag">PPA</span>
+            </div>
+
+        </article>
+
+        <article class="skill-card">
+
+            <p class="skill-number">03</p>
+
+            <h3>Physical Design</h3>
+
+            <p data-ko="타이밍 분석 및 물리 설계 방법론"
+               data-en="Timing analysis and physical design methodology">
+                타이밍 분석 및 물리 설계 방법론
+            </p>
+
+            <div class="tags">
+                <span class="tag">STA</span>
+                <span class="tag">Timing Analysis</span>
+                <span class="tag">WNS / TNS</span>
+                <span class="tag">Area Analysis</span>
+            </div>
+
+        </article>
+
+        <article class="skill-card">
+
+            <p class="skill-number">04</p>
+
+            <h3>Analog Design</h3>
+
+            <p data-ko="아날로그 회로 및 레이아웃 설계"
+               data-en="Analog circuit and layout design">
+                아날로그 회로 및 레이아웃 설계
+            </p>
+
+            <div class="tags">
+                <span class="tag">Cadence Virtuoso</span>
+                <span class="tag">Schematic</span>
+                <span class="tag">Layout</span>
+                <span class="tag">CMOS</span>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     PROJECTS
+======================================= -->
+
+<section id="projects" class="reveal">
+
+    <p class="section-index">
+        03 — SELECTED PROJECTS
+    </p>
+
+    <h2 class="section-title">
+        Engineering Projects.
+    </h2>
+
+    <p class="section-description"
+
+       data-ko="반도체 설계 및 전자공학 분야의 주요 프로젝트입니다. 프로젝트별 발표 자료와 설계 결과를 확인할 수 있습니다."
+
+       data-en="Selected projects in semiconductor design and electronic engineering, including presentation materials and design results.">
+
+        반도체 설계 및 전자공학 분야의 주요 프로젝트입니다.
+        프로젝트별 발표 자료와 설계 결과를 확인할 수 있습니다.
+
+    </p>
+
+    <div class="projects-grid">
+
+        <!-- PROJECT 01 : RISC16 -->
+
+        <article class="project-card">
+
+            <div class="project-cover cover-digital">
+                <span class="cover-number">
+                    PROJECT / 01
+                </span>
+                <span class="cover-title">
+                    RISC16<br>Processor.
+                </span>
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    DIGITAL SEMICONDUCTOR DESIGN
+                </p>
+
+                <h3>16-bit RISC Processor</h3>
+
+                <p data-ko="16비트 RISC 프로세서를 기반으로 RTL 설계, Design Compiler 논리 합성, SDC 제약 조건 설정 및 타이밍 분석을 수행한 프로젝트입니다."
+
+                   data-en="A 16-bit RISC processor project involving RTL design, logic synthesis with Design Compiler, SDC constraints, and timing analysis.">
+
+                    16비트 RISC 프로세서를 기반으로 RTL 설계,
+                    Design Compiler 논리 합성, SDC 제약 조건
+                    설정 및 타이밍 분석을 수행한 프로젝트입니다.
+
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Verilog</span>
+                    <span class="tag">Design Compiler</span>
+                    <span class="tag">32nm</span>
+                    <span class="tag">STA</span>
+                </div>
+
+                <div class="project-buttons">
+
+                    <button class="btn btn-primary"
+                            type="button"
+                            onclick="openPDF('RISC16.pdf', 'RISC16 Processor')"
+                            data-ko="PDF 열람"
+                            data-en="View PDF">
+                        PDF 열람
+                    </button>
+
+                    <button class="btn btn-neutral"
+                            type="button"
+                            onclick="downloadPPT('RISC16.pptx')"
+                            data-ko="PPT 다운로드"
+                            data-en="Download PPT">
+                        PPT 다운로드
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- PROJECT 02 : VIRTUOSO -->
+
+        <article class="project-card">
+
+            <div class="project-cover cover-analog">
+
+                <span class="cover-number">
+                    PROJECT / 02
+                </span>
+
+                <span class="cover-title">
+                    Two-stage<br>Amplifier.
+                </span>
+
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    ANALOG CIRCUIT DESIGN
+                </p>
+
+                <h3>Two-stage Amplifier</h3>
+
+                <p data-ko="Cadence Virtuoso를 활용하여 Two-stage Amplifier의 회로도 및 레이아웃을 설계한 프로젝트입니다."
+
+                   data-en="A two-stage amplifier project involving schematic and layout design using Cadence Virtuoso.">
+
+                    Cadence Virtuoso를 활용하여 Two-stage
+                    Amplifier의 회로도 및 레이아웃을 설계한
+                    프로젝트입니다.
+
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Virtuoso</span>
+                    <span class="tag">Schematic</span>
+                    <span class="tag">Layout</span>
+                    <span class="tag">Analog</span>
+                </div>
+
+                <div class="project-buttons">
+
+                    <button class="btn btn-primary"
+                            type="button"
+                            onclick="openPDF('Virtuoso.pdf', 'Two-stage Amplifier')"
+                            data-ko="PDF 열람"
+                            data-en="View PDF">
+                        PDF 열람
+                    </button>
+
+                    <button class="btn btn-neutral"
+                            type="button"
+                            onclick="downloadPPT('Virtuoso.pptx')"
+                            data-ko="PPT 다운로드"
+                            data-en="Download PPT">
+                        PPT 다운로드
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- PROJECT 03 : GRADUATION -->
+
+        <article class="project-card">
+
+            <div class="project-cover cover-embedded">
+
+                <span class="cover-number">
+                    PROJECT / 03
+                </span>
+
+                <span class="cover-title">
+                    Embedded<br>System.
+                </span>
+
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    EMBEDDED SYSTEM DESIGN
+                </p>
+
+                <h3 data-ko="지능형 차량 제어 시스템"
+                    data-en="Intelligent Vehicle Control System">
+                    지능형 차량 제어 시스템
+                </h3>
+
+                <p data-ko="ATmega128A MCU를 기반으로 센서, 모터 및 통신 모듈을 통합한 자율주행 차량 제어 시스템 졸업 프로젝트입니다."
+
+                   data-en="A graduation project integrating sensors, motors, and communication modules into an ATmega128A-based autonomous vehicle control system.">
+
+                    ATmega128A MCU를 기반으로 센서, 모터 및
+                    통신 모듈을 통합한 자율주행 차량 제어
+                    시스템 졸업 프로젝트입니다.
+
+                </p>
+
+                <div class="tags">
+                    <span class="tag">ATmega128A</span>
+                    <span class="tag">MCU</span>
+                    <span class="tag">Embedded C</span>
+                    <span class="tag">UART</span>
+                </div>
+
+                <div class="project-buttons">
+
+                    <button class="btn btn-primary"
+                            type="button"
+                            onclick="openPDF('Graduation.pdf', 'Graduation Project')"
+                            data-ko="PDF 열람"
+                            data-en="View PDF">
+                        PDF 열람
+                    </button>
+
+                    <button class="btn btn-neutral"
+                            type="button"
+                            onclick="downloadPPT('Graduation.pptx')"
+                            data-ko="PPT 다운로드"
+                            data-en="Download PPT">
+                        PPT 다운로드
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- PROJECT 04 : ADDITIONAL PROJECT -->
+
+        <article class="project-card">
+
+            <div class="project-cover cover-process">
+
+                <span class="cover-number">
+                    PROJECT / 04
+                </span>
+
+                <span class="cover-title">
+                    Additional<br>Projects.
+                </span>
+
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    ENGINEERING EXPERIENCE
+                </p>
+
+                <h3 data-ko="추가 설계 및 실습 프로젝트"
+                    data-en="Additional Engineering Projects">
+                    추가 설계 및 실습 프로젝트
+                </h3>
+
+                <p data-ko="추가적인 반도체 설계 프로젝트 및 교육 실습 자료를 위한 영역입니다."
+
+                   data-en="A dedicated section for additional semiconductor design projects and engineering training materials.">
+
+                    추가적인 반도체 설계 프로젝트 및
+                    교육 실습 자료를 위한 영역입니다.
+
+                </p>
+
+                <div class="project-buttons">
+
+                    <button class="btn btn-primary"
+                            type="button"
+                            onclick="openPDF('Additional.pdf', 'Additional Projects')"
+                            data-ko="PDF 열람"
+                            data-en="View PDF">
+                        PDF 열람
+                    </button>
+
+                    <button class="btn btn-neutral"
+                            type="button"
+                            onclick="downloadPPT('Additional.pptx')"
+                            data-ko="PPT 다운로드"
+                            data-en="Download PPT">
+                        PPT 다운로드
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     EDUCATION
+======================================= -->
+
+<section id="education" class="reveal">
+
+    <p class="section-index">
+        04 — EDUCATION
+    </p>
+
+    <h2 class="section-title"
+        data-ko="학력 및 교육."
+        data-en="Education.">
+        학력 및 교육.
+    </h2>
+
+    <div class="education-card">
+
+        <h3 data-ko="청주대학교"
+            data-en="Cheongju University">
+            청주대학교
+        </h3>
+
+        <p data-ko="전자공학부"
+           data-en="Department of Electronic Engineering">
+            전자공학부
+        </p>
+
+        <span class="education-status"
+              data-ko="전자공학 전공"
+              data-en="Electronic Engineering Major">
+            전자공학 전공
+        </span>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     CONTACT
+======================================= -->
+
+<section id="contact"
+         class="contact-section reveal">
+
+    <p class="section-index">
+        05 — CONTACT
+    </p>
+
+    <h2 class="section-title">
+        Let's Connect.
+    </h2>
+
+    <p class="section-description"
+
+       data-ko="포트폴리오 및 채용 관련 문의는 아래 연락처를 통해 부탁드립니다."
+
+       data-en="For portfolio inquiries and career opportunities, please contact me using the information below.">
+
+        포트폴리오 및 채용 관련 문의는
+        아래 연락처를 통해 부탁드립니다.
+
+    </p>
+
+    <div class="contact-buttons">
+
+        <a class="btn btn-primary"
+           href="mailto:ytgoldapple@gmail.com"
+           data-ko="이메일 보내기"
+           data-en="Send Email">
+            이메일 보내기
+        </a>
+
+        <a class="btn btn-secondary"
+           href="tel:+821098063489"
+           data-ko="전화 연결"
+           data-en="Call Me">
+            전화 연결
+        </a>
+
+        <button class="btn btn-neutral"
+                type="button"
+                onclick="copyEmail()"
+                data-ko="이메일 주소 복사"
+                data-en="Copy Email">
+            이메일 주소 복사
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ======================================
+     FOOTER
+======================================= -->
+
+<footer>
+
+    <p>
+        © <span id="year">2026</span>
+        Dong Ho Lim. All rights reserved.
+    </p>
+
+    <p style="margin-top: 6px;">
+        Semiconductor Engineering Portfolio
+    </p>
+
+    <p style="margin-top: 12px;">
+
+        <a href="https://github.com/ipadDeveloper"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+
+        ·
+
+        <a href="#home"
+           data-ko="맨 위로"
+           data-en="Back to Top">
+            맨 위로
+        </a>
+
+    </p>
+
+</footer>
+
+<!-- ======================================
+     PDF VIEWER
+======================================= -->
+
+<dialog id="pdfDialog"
+        class="pdf-dialog"
+        aria-labelledby="viewerTitle">
+
+    <div class="viewer-layout">
+
+        <div class="viewer-header">
+
+            <span id="viewerTitle"
+                  class="viewer-title">
+                Project PDF
+            </span>
+
+            <div class="viewer-actions">
+
+                <a id="openFullPDF"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-ko="새 창에서 열기"
+                   data-en="Open in New Tab">
+                    새 창에서 열기
+                </a>
+
+                <button class="close-viewer"
+                        type="button"
+                        onclick="closePDF()"
+                        aria-label="Close PDF viewer">
+                    ×
+                </button>
+
+            </div>
+
+        </div>
+
+        <iframe id="pdfFrame"
+                class="pdf-frame"
+                title="Project PDF Viewer">
+        </iframe>
+
+        <div class="viewer-footer"
+
+             data-ko="PDF가 표시되지 않는 경우 새 창에서 열기를 이용해 주세요."
+
+             data-en="If the PDF is not displayed, please open it in a new tab.">
+
+            PDF가 표시되지 않는 경우
+            새 창에서 열기를 이용해 주세요.
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<div id="toast"
+     class="toast"
+     role="status"
+     aria-live="polite">
+</div>
+
+<!-- ======================================
+     JAVASCRIPT
+======================================= -->
+
+<script>
+
+/* =========================================
+   01. SETTINGS
+========================================= */
+
+const EMAIL = "ytgoldapple@gmail.com";
+
+let language = "ko";
+
+function getSavedSetting(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+function saveSetting(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // Continue when storage is unavailable.
+    }
+}
+
+/* =========================================
+   02. LANGUAGE SWITCH
+========================================= */
+
+function applyLanguage(lang) {
+
+    language = lang === "en" ? "en" : "ko";
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-ko][data-en]")
+        .forEach(element => {
+
+            element.textContent =
+                element.dataset[language];
+
+        });
+
+    document.getElementById("languageButton")
+        .textContent =
+            language === "ko" ? "EN" : "KR";
+
+    document.title =
+        language === "ko"
+        ? "임동호 | Engineering Portfolio"
+        : "Dong Ho Lim | Engineering Portfolio";
+
+    saveSetting("portfolio-language", language);
+}
+
+document.getElementById("languageButton")
+    .addEventListener("click", () => {
+
+        applyLanguage(
+            language === "ko" ? "en" : "ko"
+        );
+
+    });
+
+/* =========================================
+   03. DARK / LIGHT MODE
+========================================= */
+
+function applyTheme(theme) {
+
+    const selected =
+        theme === "dark" ? "dark" : "light";
+
+    document.documentElement.dataset.theme =
+        selected;
+
+    document.getElementById("themeButton")
+        .textContent =
+            selected === "dark" ? "☀" : "☾";
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute(
+            "content",
+            selected === "dark" ? "#101010" : "#ffffff"
+        );
+
+    saveSetting("portfolio-theme", selected);
+}
+
+document.getElementById("themeButton")
+    .addEventListener("click", () => {
+
+        const current =
+            document.documentElement.dataset.theme;
+
+        applyTheme(
+            current === "dark" ? "light" : "dark"
+        );
+
+    });
+
+/* =========================================
+   04. PROFILE IMAGE
+========================================= */
+
+const profilePhoto =
+    document.getElementById("profilePhoto");
+
+const photoPlaceholder =
+    document.getElementById("photoPlaceholder");
+
+function showProfilePhoto() {
+
+    profilePhoto.hidden = false;
+    photoPlaceholder.hidden = true;
+}
+
+function hideProfilePhoto() {
+
+    profilePhoto.hidden = true;
+    photoPlaceholder.hidden = false;
+}
+
+profilePhoto.addEventListener(
+    "load",
+    showProfilePhoto
+);
+
+profilePhoto.addEventListener(
+    "error",
+    hideProfilePhoto
+);
+
+if (
+    profilePhoto.complete &&
+    profilePhoto.naturalWidth > 0
+) {
+    showProfilePhoto();
+}
+
+/* =========================================
+   05. NOTIFICATION
+========================================= */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3000);
+}
+
+function missingFileMessage() {
+
+    showToast(
+        language === "ko"
+        ? "아직 등록되지 않은 자료이거나 파일에 접근할 수 없습니다."
+        : "The file has not been uploaded or is unavailable."
+    );
+}
+
+/* =========================================
+   06. FILE AVAILABILITY CHECK
+========================================= */
+
+async function checkFile(path) {
+
+    try {
+
+        const response = await fetch(path, {
+            method: "HEAD",
+            cache: "no-cache"
+        });
+
+        return response.ok;
+
+    } catch {
+
+        return false;
+
+    }
+}
+
+/* =========================================
+   07. PDF VIEWER
+========================================= */
+
+async function openPDF(filename, title) {
+
+    const path =
+        "./" + encodeURIComponent(filename);
+
+    if (!(await checkFile(path))) {
+
+        missingFileMessage();
+        return;
+    }
+
+    const dialog =
+        document.getElementById("pdfDialog");
+
+    document.getElementById("viewerTitle")
+        .textContent = title;
+
+    document.getElementById("pdfFrame")
+        .src = path;
+
+    document.getElementById("openFullPDF")
+        .href = path;
+
+    if (typeof dialog.showModal === "function") {
+
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+
+        document.body.style.overflow = "hidden";
+
+    } else {
+
+        window.location.href = path;
+
+    }
+}
+
+function closePDF() {
+
+    const dialog =
+        document.getElementById("pdfDialog");
+
+    if (dialog.open) {
+        dialog.close();
+    }
+}
+
+document.getElementById("pdfDialog")
+    .addEventListener("close", () => {
+
+        document.body.style.overflow = "";
+
+        document.getElementById("pdfFrame")
+            .src = "about:blank";
+
+    });
+
+document.getElementById("pdfDialog")
+    .addEventListener("click", event => {
+
+        if (event.target.id === "pdfDialog") {
+            closePDF();
+        }
+
+    });
+
+/* =========================================
+   08. PPT DOWNLOAD
+========================================= */
+
+async function downloadPPT(filename) {
+
+    const path =
+        "./" + encodeURIComponent(filename);
+
+    if (!(await checkFile(path))) {
+
+        missingFileMessage();
+        return;
+    }
+
+    const link =
+        document.createElement("a");
+
+    link.href = path;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+/* =========================================
+   09. COPY EMAIL
+========================================= */
+
+async function copyEmail() {
+
+    try {
+
+        await navigator.clipboard.writeText(EMAIL);
+
+        showToast(
+            language === "ko"
+            ? "이메일 주소가 복사되었습니다."
+            : "Email address copied."
+        );
+
+    } catch {
+
+        showToast(EMAIL);
+
+    }
+}
+
+/* =========================================
+   10. SCROLL REVEAL
+========================================= */
+
+const reducedMotion =
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+if (
+    "IntersectionObserver" in window &&
+    !reducedMotion
+) {
+
+    const observer =
+        new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "visible"
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.05
+        });
+
+    document.querySelectorAll(".reveal")
+        .forEach(element => {
+
+            element.classList.add("pending");
+            observer.observe(element);
+
+        });
+}
+
+/* =========================================
+   11. INITIALIZATION
+========================================= */
+
+const savedLanguage =
+    getSavedSetting("portfolio-language");
+
+applyLanguage(savedLanguage || "ko");
+
+const savedTheme =
+    getSavedSetting("portfolio-theme");
+
+const systemTheme =
+    window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches
+    ? "dark"
+    : "light";
+
+applyTheme(savedTheme || systemTheme);
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
