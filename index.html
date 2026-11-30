@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -110,11 +111,9 @@ nav {
     position: sticky;
     top: 0;
     z-index: 100;
-
     background: var(--nav);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
-
     border-bottom: 1px solid var(--border);
 }
 
@@ -123,7 +122,6 @@ nav {
     width: 90%;
     height: 66px;
     margin: auto;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -164,16 +162,12 @@ nav {
     min-width: 38px;
     height: 38px;
     padding: 0 12px;
-
     background: var(--surface);
     color: var(--text);
-
     border: 1px solid var(--border);
     border-radius: 30px;
-
     font-size: 13px;
     font-weight: 600;
-
     transition: transform 0.2s;
 }
 
@@ -188,10 +182,8 @@ nav {
 .hero {
     margin-top: 42px;
     padding: 65px;
-
     border-radius: 34px;
     background: var(--surface);
-
     display: grid;
     grid-template-columns: 1fr 250px;
     align-items: center;
@@ -239,13 +231,10 @@ nav {
     width: 100%;
     aspect-ratio: 3 / 4;
     max-width: 250px;
-
     border-radius: 22px;
     overflow: hidden;
-
     background: var(--card);
     border: 1px solid var(--border);
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -275,9 +264,7 @@ nav {
 .contact-info {
     margin-top: 26px;
     padding-top: 24px;
-
     border-top: 1px solid var(--border);
-
     display: flex;
     flex-direction: column;
     gap: 9px;
@@ -317,12 +304,9 @@ nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 12px 22px;
-
     border: 1px solid transparent;
     border-radius: 30px;
-
     font-size: 14px;
     font-weight: 600;
     transition: transform 0.2s, opacity 0.2s;
@@ -397,7 +381,6 @@ section {
     background: var(--surface);
     border-radius: var(--radius);
     padding: 30px;
-
     transition: transform 0.25s ease;
 }
 
@@ -436,7 +419,6 @@ section {
     border-radius: 20px;
     background: var(--card);
     border: 1px solid var(--border);
-
     font-size: 11px;
     font-weight: 500;
     color: var(--secondary);
@@ -457,10 +439,8 @@ section {
     background: var(--surface);
     border-radius: var(--radius);
     overflow: hidden;
-
     display: flex;
     flex-direction: column;
-
     transition:
         transform 0.3s,
         box-shadow 0.3s;
@@ -475,13 +455,10 @@ section {
     height: 210px;
     position: relative;
     overflow: hidden;
-
     padding: 30px;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
     color: #ffffff;
 }
 
@@ -532,7 +509,6 @@ section {
 
 .project-content {
     padding: 30px;
-
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -568,6 +544,108 @@ section {
 .project-buttons .btn {
     font-size: 12px;
     padding: 10px 16px;
+}
+
+/* =========================================
+   07-1. PROJECT PRESENTATION LIST
+========================================= */
+
+.presentation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+.presentation-heading {
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.presentation-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.presentation-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.presentation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.presentation-number {
+    display: block;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin-bottom: 5px;
+}
+
+.presentation-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+}
+
+.presentation-description {
+    display: block;
+    font-size: 12px;
+    color: var(--secondary);
+    margin-top: 4px;
+}
+
+.download-button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 30px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.download-button:hover {
+    transform: scale(1.04);
+    opacity: 0.85;
+}
+
+.download-button svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* =========================================
@@ -623,93 +701,7 @@ section {
 }
 
 /* =========================================
-   10. PDF VIEWER
-========================================= */
-
-.pdf-dialog {
-    width: min(1100px, 94vw);
-    height: 90vh;
-    height: 90dvh;
-
-    max-width: none;
-    max-height: none;
-
-    margin: auto;
-    padding: 0;
-
-    background: var(--bg);
-    color: var(--text);
-
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.pdf-dialog::backdrop {
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(8px);
-}
-
-.viewer-layout {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.viewer-header {
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.viewer-title {
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.viewer-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.viewer-actions a {
-    font-size: 12px;
-}
-
-.close-viewer {
-    width: 35px;
-    height: 35px;
-
-    border: 0;
-    border-radius: 50%;
-
-    background: var(--surface);
-    color: var(--text);
-    font-size: 21px;
-}
-
-.pdf-frame {
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    border: 0;
-    background: var(--surface);
-}
-
-.viewer-footer {
-    padding: 8px 20px;
-    color: var(--secondary);
-    font-size: 11px;
-    border-top: 1px solid var(--border);
-}
-
-/* =========================================
-   11. NOTIFICATION
+   10. NOTIFICATION
 ========================================= */
 
 .toast {
@@ -717,20 +709,15 @@ section {
     z-index: 300;
     bottom: 30px;
     left: 50%;
-
     transform: translate(-50%, 30px);
-
     background: var(--text);
     color: var(--bg);
-
     padding: 13px 24px;
     border-radius: 20px;
-
     max-width: 90vw;
     width: max-content;
     text-align: center;
     font-size: 13px;
-
     opacity: 0;
     visibility: hidden;
     transition: all 0.25s;
@@ -743,14 +730,13 @@ section {
 }
 
 /* =========================================
-   12. FOOTER
+   11. FOOTER
 ========================================= */
 
 footer {
     padding: 45px 20px;
     text-align: center;
     margin-top: 45px;
-
     color: var(--secondary);
     font-size: 12px;
 }
@@ -760,13 +746,12 @@ footer a {
 }
 
 /* =========================================
-   13. SCROLL ANIMATION
+   12. SCROLL ANIMATION
 ========================================= */
 
 .reveal.pending {
     opacity: 0;
     transform: translateY(22px);
-
     transition:
         opacity 0.65s ease,
         transform 0.65s ease;
@@ -788,7 +773,7 @@ footer a {
 }
 
 /* =========================================
-   14. RESPONSIVE DESIGN
+   13. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 800px) {
@@ -862,13 +847,37 @@ footer a {
         font-size: 15px;
     }
 
-    .viewer-header {
-        flex-wrap: wrap;
-        padding: 12px;
-    }
-
     .contact-section {
         padding: 40px 20px;
+    }
+
+    .presentation-item {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .presentation-title {
+        font-size: 14px;
+    }
+
+    .presentation-description {
+        font-size: 11px;
+    }
+
+    .download-button {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .presentation-item {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .download-button {
+        width: 100%;
     }
 }
 
@@ -1203,17 +1212,22 @@ footer a {
 
     <div class="projects-grid">
 
-        <!-- PROJECT 01 : RISC16 -->
+        <!-- ==================================
+             PROJECT 01 : RISC16
+        =================================== -->
 
         <article class="project-card">
 
             <div class="project-cover cover-digital">
+
                 <span class="cover-number">
                     PROJECT / 01
                 </span>
+
                 <span class="cover-title">
                     RISC16<br>Processor.
                 </span>
+
             </div>
 
             <div class="project-content">
@@ -1235,29 +1249,109 @@ footer a {
                 </p>
 
                 <div class="tags">
+
                     <span class="tag">Verilog</span>
                     <span class="tag">Design Compiler</span>
                     <span class="tag">32nm</span>
                     <span class="tag">STA</span>
+
                 </div>
 
-                <div class="project-buttons">
+                <!-- RISC PRESENTATIONS -->
 
-                    <button class="btn btn-primary"
-                            type="button"
-                            onclick="openPDF('RISC16.pdf', 'RISC16 Processor')"
-                            data-ko="PDF 열람"
-                            data-en="View PDF">
-                        PDF 열람
-                    </button>
+                <div class="presentation-list">
 
-                    <button class="btn btn-neutral"
-                            type="button"
-                            onclick="downloadPPT('RISC16.pptx')"
-                            data-ko="PPT 다운로드"
-                            data-en="Download PPT">
-                        PPT 다운로드
-                    </button>
+                    <div class="presentation-heading"
+                         data-ko="프로젝트 발표 자료 (2)"
+                         data-en="Project Presentations (2)">
+                        프로젝트 발표 자료 (2)
+                    </div>
+
+                    <!-- RISC16 DC -->
+
+                    <div class="presentation-item">
+
+                        <div class="presentation-info">
+
+                            <span class="presentation-number">
+                                01 — LOGIC SYNTHESIS
+                            </span>
+
+                            <h4 class="presentation-title">
+                                Design Compiler
+                            </h4>
+
+                            <span class="presentation-description"
+                                  data-ko="논리 합성 및 타이밍 분석"
+                                  data-en="Logic Synthesis & Timing Analysis">
+                                논리 합성 및 타이밍 분석
+                            </span>
+
+                        </div>
+
+                        <button class="download-button"
+                                type="button"
+                                aria-label="Download RISC16 Design Compiler PPT"
+                                onclick="downloadPPT('RISC16_DC.pptx')">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M12 3v12"/>
+                                <path d="m7 10 5 5 5-5"/>
+                                <path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+
+                            <span data-ko="PPT 다운로드"
+                                  data-en="Download PPT">
+                                PPT 다운로드
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <!-- RISC16 ICC2 -->
+
+                    <div class="presentation-item">
+
+                        <div class="presentation-info">
+
+                            <span class="presentation-number">
+                                02 — PHYSICAL DESIGN
+                            </span>
+
+                            <h4 class="presentation-title">
+                                IC Compiler II
+                            </h4>
+
+                            <span class="presentation-description"
+                                  data-ko="물리 설계 및 배치·배선"
+                                  data-en="Physical Design & Place and Route">
+                                물리 설계 및 배치·배선
+                            </span>
+
+                        </div>
+
+                        <button class="download-button"
+                                type="button"
+                                aria-label="Download RISC16 IC Compiler II PPT"
+                                onclick="downloadPPT('RISC16_ICC2.pptx')">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M12 3v12"/>
+                                <path d="m7 10 5 5 5-5"/>
+                                <path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+
+                            <span data-ko="PPT 다운로드"
+                                  data-en="Download PPT">
+                                PPT 다운로드
+                            </span>
+
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -1265,7 +1359,9 @@ footer a {
 
         </article>
 
-        <!-- PROJECT 02 : CISC -->
+        <!-- ==================================
+             PROJECT 02 : CISC
+        =================================== -->
 
         <article class="project-card">
 
@@ -1300,28 +1396,108 @@ footer a {
                 </p>
 
                 <div class="tags">
+
                     <span class="tag">CISC</span>
                     <span class="tag">Processor</span>
                     <span class="tag">Digital Design</span>
+
                 </div>
 
-                <div class="project-buttons">
+                <!-- CISC PRESENTATIONS -->
 
-                    <button class="btn btn-primary"
-                            type="button"
-                            onclick="openPDF('CISC.pdf', 'CISC Processor')"
-                            data-ko="PDF 열람"
-                            data-en="View PDF">
-                        PDF 열람
-                    </button>
+                <div class="presentation-list">
 
-                    <button class="btn btn-neutral"
-                            type="button"
-                            onclick="downloadPPT('CISC.pptx')"
-                            data-ko="PPT 다운로드"
-                            data-en="Download PPT">
-                        PPT 다운로드
-                    </button>
+                    <div class="presentation-heading"
+                         data-ko="프로젝트 발표 자료 (2)"
+                         data-en="Project Presentations (2)">
+                        프로젝트 발표 자료 (2)
+                    </div>
+
+                    <!-- CISC DC -->
+
+                    <div class="presentation-item">
+
+                        <div class="presentation-info">
+
+                            <span class="presentation-number">
+                                01 — LOGIC SYNTHESIS
+                            </span>
+
+                            <h4 class="presentation-title">
+                                Design Compiler
+                            </h4>
+
+                            <span class="presentation-description"
+                                  data-ko="논리 합성 및 타이밍 분석"
+                                  data-en="Logic Synthesis & Timing Analysis">
+                                논리 합성 및 타이밍 분석
+                            </span>
+
+                        </div>
+
+                        <button class="download-button"
+                                type="button"
+                                aria-label="Download CISC Design Compiler PPT"
+                                onclick="downloadPPT('CISC_DC.pptx')">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M12 3v12"/>
+                                <path d="m7 10 5 5 5-5"/>
+                                <path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+
+                            <span data-ko="PPT 다운로드"
+                                  data-en="Download PPT">
+                                PPT 다운로드
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <!-- CISC ICC2 -->
+
+                    <div class="presentation-item">
+
+                        <div class="presentation-info">
+
+                            <span class="presentation-number">
+                                02 — PHYSICAL DESIGN
+                            </span>
+
+                            <h4 class="presentation-title">
+                                IC Compiler II
+                            </h4>
+
+                            <span class="presentation-description"
+                                  data-ko="물리 설계 및 배치·배선"
+                                  data-en="Physical Design & Place and Route">
+                                물리 설계 및 배치·배선
+                            </span>
+
+                        </div>
+
+                        <button class="download-button"
+                                type="button"
+                                aria-label="Download CISC IC Compiler II PPT"
+                                onclick="downloadPPT('CISC_ICC2.pptx')">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M12 3v12"/>
+                                <path d="m7 10 5 5 5-5"/>
+                                <path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+
+                            <span data-ko="PPT 다운로드"
+                                  data-en="Download PPT">
+                                PPT 다운로드
+                            </span>
+
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -1461,65 +1637,6 @@ footer a {
     </p>
 
 </footer>
-
-<!-- ======================================
-     PDF VIEWER
-======================================= -->
-
-<dialog id="pdfDialog"
-        class="pdf-dialog"
-        aria-labelledby="viewerTitle">
-
-    <div class="viewer-layout">
-
-        <div class="viewer-header">
-
-            <span id="viewerTitle"
-                  class="viewer-title">
-                Project PDF
-            </span>
-
-            <div class="viewer-actions">
-
-                <a id="openFullPDF"
-                   href="#"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   data-ko="새 창에서 열기"
-                   data-en="Open in New Tab">
-                    새 창에서 열기
-                </a>
-
-                <button class="close-viewer"
-                        type="button"
-                        onclick="closePDF()"
-                        aria-label="Close PDF viewer">
-                    ×
-                </button>
-
-            </div>
-
-        </div>
-
-        <iframe id="pdfFrame"
-                class="pdf-frame"
-                title="Project PDF Viewer">
-        </iframe>
-
-        <div class="viewer-footer"
-
-             data-ko="PDF가 표시되지 않는 경우 새 창에서 열기를 이용해 주세요."
-
-             data-en="If the PDF is not displayed, please open it in a new tab.">
-
-            PDF가 표시되지 않는 경우
-            새 창에서 열기를 이용해 주세요.
-
-        </div>
-
-    </div>
-
-</dialog>
 
 <div id="toast"
      class="toast"
@@ -1727,78 +1844,7 @@ async function checkFile(path) {
 }
 
 /* =========================================
-   07. PDF VIEWER
-========================================= */
-
-async function openPDF(filename, title) {
-
-    const path =
-        "./" + encodeURIComponent(filename);
-
-    if (!(await checkFile(path))) {
-
-        missingFileMessage();
-        return;
-    }
-
-    const dialog =
-        document.getElementById("pdfDialog");
-
-    document.getElementById("viewerTitle")
-        .textContent = title;
-
-    document.getElementById("pdfFrame")
-        .src = path;
-
-    document.getElementById("openFullPDF")
-        .href = path;
-
-    if (typeof dialog.showModal === "function") {
-
-        if (!dialog.open) {
-            dialog.showModal();
-        }
-
-        document.body.style.overflow = "hidden";
-
-    } else {
-
-        window.location.href = path;
-
-    }
-}
-
-function closePDF() {
-
-    const dialog =
-        document.getElementById("pdfDialog");
-
-    if (dialog.open) {
-        dialog.close();
-    }
-}
-
-document.getElementById("pdfDialog")
-    .addEventListener("close", () => {
-
-        document.body.style.overflow = "";
-
-        document.getElementById("pdfFrame")
-            .src = "about:blank";
-
-    });
-
-document.getElementById("pdfDialog")
-    .addEventListener("click", event => {
-
-        if (event.target.id === "pdfDialog") {
-            closePDF();
-        }
-
-    });
-
-/* =========================================
-   08. PPT DOWNLOAD
+   07. PPT DOWNLOAD
 ========================================= */
 
 async function downloadPPT(filename) {
@@ -1824,7 +1870,7 @@ async function downloadPPT(filename) {
 }
 
 /* =========================================
-   09. COPY EMAIL
+   08. COPY EMAIL
 ========================================= */
 
 async function copyEmail() {
@@ -1847,7 +1893,7 @@ async function copyEmail() {
 }
 
 /* =========================================
-   10. SCROLL REVEAL
+   09. SCROLL REVEAL
 ========================================= */
 
 const reducedMotion =
@@ -1890,7 +1936,7 @@ if (
 }
 
 /* =========================================
-   11. INITIALIZATION
+   10. INITIALIZATION
 ========================================= */
 
 const savedLanguage =
